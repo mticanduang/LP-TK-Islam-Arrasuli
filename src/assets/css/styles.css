@@ -1,0 +1,446 @@
+/* ========================================
+   Tailwind CSS Configuration
+   ======================================== */
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #341d08;
+  --color-secondary: #964b00;
+  --color-cream-light: #f2dfd3;
+  --color-cream: #f2dfd3;
+  --font-family-fredoka: "Fredoka", sans-serif;
+  --font-family-nunito: "Nunito", sans-serif;
+}
+
+/* ========================================
+   Custom CSS - Animations & 3D Effects
+   ======================================== */
+
+* {
+    scroll-behavior: smooth;
+}
+
+/* ========================================
+   Floating Animations
+   ======================================== */
+@keyframes float {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-20px) rotate(5deg); }
+}
+
+@keyframes float-slow {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-15px) rotate(-3deg); }
+}
+
+@keyframes float-fast {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-25px) rotate(8deg); }
+}
+
+.floating { animation: float 3s ease-in-out infinite; }
+.floating-slow { animation: float-slow 4s ease-in-out infinite; }
+.floating-fast { animation: float-fast 2s ease-in-out infinite; }
+
+/* ========================================
+   Bounce Animation
+   ======================================== */
+@keyframes bounce-subtle {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+}
+
+.bounce { animation: bounce-subtle 1s ease-in-out infinite; }
+
+/* ========================================
+   Pulse Animation for CTA
+   ======================================== */
+@keyframes pulse-glow {
+    0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0.4); }
+    50% { box-shadow: 0 0 0 15px rgba(255, 107, 107, 0); }
+}
+
+.pulse-glow {
+    animation: pulse-glow 2s infinite;
+}
+
+/* ========================================
+   Rainbow Border Animation
+   ======================================== */
+.rainbow-border {
+    background: linear-gradient(90deg, #ff6b6b, #ffe66d, #4ecdc4, #a855f7, #ff69b4);
+    background-size: 200% auto;
+    animation: rainbow 3s linear infinite;
+}
+
+@keyframes rainbow {
+    0% { background-position: 0% 50%; }
+    100% { background-position: 200% 50%; }
+}
+
+/* ========================================
+   Wave Divider - Smooth & Professional
+   ======================================== */
+.wave-divider {
+    position: relative;
+    height: 100px;
+    overflow: hidden;
+    line-height: 0;
+}
+
+.wave-divider svg {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+}
+
+.wave-divider.bottom { 
+    margin-top: -1px;
+}
+
+.wave-divider.top { 
+    transform: rotate(180deg);
+}
+
+/* Multiple subtle wave layers for seamless blend */
+.wave-divider::before,
+.wave-divider::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    left: 0;
+    top: 0;
+    background-repeat: no-repeat;
+    background-position: left bottom;
+    background-size: 100% 100%;
+    pointer-events: none;
+}
+
+.wave-divider.bottom::before {
+    opacity: 0.4;
+    transform: translateY(20px) scaleY(0.6);
+}
+
+.wave-divider.bottom::after {
+    opacity: 0.2;
+    transform: translateY(35px) scaleY(0.4);
+}
+
+.wave-divider.top::before {
+    opacity: 0.4;
+    transform: translateY(20px) scaleY(0.6);
+}
+
+.wave-divider.top::after {
+    opacity: 0.2;
+    transform: translateY(35px) scaleY(0.4);
+}
+
+/* Smooth wave animation */
+@keyframes waveGentle {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(-5px); }
+}
+
+.wave-divider svg {
+    animation: waveGentle 8s ease-in-out infinite;
+}
+
+.wave-divider svg:nth-child(2) {
+    animation-delay: -2s;
+    opacity: 0.5;
+}
+
+/* ========================================
+   Glassmorphism Effect
+   ======================================== */
+.glass {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.glass-dark {
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* ========================================
+   3D Tilt Card Effect
+   ======================================== */
+.tilt-card {
+    transform-style: preserve-3d;
+    transform: perspective(1000px);
+    transition: transform 0.3s ease;
+}
+
+.tilt-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    transform-style: preserve-3d;
+    transition: transform 0.3s ease;
+}
+
+.tilt-card:hover .tilt-card-inner {
+    transform: rotateX(5deg) rotateY(-5deg) translateZ(10px);
+}
+
+.tilt-card-front,
+.tilt-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+}
+
+.tilt-card-back {
+    transform: rotateY(180deg);
+}
+
+/* ========================================
+   Tab Styles
+   ======================================== */
+.tab-btn {
+    position: relative;
+    transition: all 0.3s ease;
+}
+
+.tab-btn::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: linear-gradient(to right, #964b00, #341d08);
+    transition: width 0.3s ease;
+}
+
+.tab-btn.active::after,
+.tab-btn:hover::after {
+    width: 100%;
+}
+
+.tab-content,
+.pendaftaran-tab-content {
+    display: none;
+    animation: fadeIn 0.3s ease;
+}
+
+.tab-content.active,
+.pendaftaran-tab-content.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================
+   Accordion Styles
+   ======================================== */
+.accordion-item {
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+}
+
+.accordion-header {
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.accordion-header:hover {
+    background-color: rgba(150, 75, 0, 0.05);
+}
+
+.accordion-icon {
+    transition: transform 0.3s ease;
+}
+
+.accordion-item.active .accordion-icon {
+    transform: rotate(180deg);
+}
+
+/* ========================================
+   Ripple Effect
+   ======================================== */
+.ripple {
+    position: relative;
+    overflow: hidden;
+}
+
+.ripple::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 0;
+    background: rgba(255, 255, 255, 0.3);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.ripple:active::after {
+    width: 300px;
+    height: 300px;
+}
+
+/* ========================================
+   Chat Window Animation
+   ======================================== */
+#chat-window { 
+    animation: slideUp 0.3s ease-out; 
+}
+
+@keyframes slideUp { 
+    from { opacity: 0; transform: translateY(20px) scale(0.95); } 
+    to { opacity: 1; transform: translateY(0) scale(1); } 
+}
+
+/* Typing Indicator */
+.typing-indicator span { 
+    animation: typingBounce 1.4s infinite ease-in-out both; 
+}
+
+.typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+.typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+
+@keyframes typingBounce {
+    0%, 80%, 100% { transform: scale(0); }
+    40% { transform: scale(1); }
+}
+
+/* ========================================
+   AOS Custom Settings
+   ======================================== */
+[data-aos] {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/* ========================================
+   Scroll Progress Bar
+   ======================================== */
+.scroll-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(to right, #964b00, #341d08);
+    z-index: 100;
+    width: 0%;
+    transition: width 0.1s ease;
+}
+
+/* ========================================
+   Floating Decorations
+   ======================================== */
+.decoration-float {
+    position: absolute;
+    opacity: 0.6;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.decoration-1 { top: 10%; left: 5%; animation: float 4s ease-in-out infinite; }
+.decoration-2 { top: 20%; right: 10%; animation: float-slow 5s ease-in-out infinite; }
+.decoration-3 { bottom: 30%; left: 8%; animation: float-fast 3s ease-in-out infinite; }
+.decoration-4 { bottom: 20%; right: 5%; animation: float 4.5s ease-in-out infinite; }
+
+/* ========================================
+   Hero Background Pattern
+   ======================================== */
+.hero-pattern {
+    background-image: 
+        radial-gradient(circle at 20% 80%, rgba(255, 107, 107, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(78, 205, 196, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 40% 40%, rgba(255, 105, 180, 0.05) 0%, transparent 30%);
+}
+
+/* ========================================
+   Responsive Typography
+   ======================================== */
+@media (max-width: 768px) {
+    html {
+        font-size: 14px;
+    }
+    
+    h1 { font-size: 2rem !important; }
+    h2 { font-size: 1.75rem !important; }
+    h3 { font-size: 1.5rem !important; }
+}
+
+/* ========================================
+   Button Hover Effects
+   ======================================== */
+.btn-gradient {
+    background: linear-gradient(135deg, #964b00, #341d08);
+    background-size: 200% 200%;
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    background-position: right center;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(150, 75, 0, 0.3);
+}
+
+/* ========================================
+   Card Hover Effects
+   ======================================== */
+.card-hover {
+    transition: all 0.3s ease;
+}
+
+.card-hover:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   Stagger Animation Delays
+   ======================================== */
+.stagger-1 { animation-delay: 0.1s; }
+.stagger-2 { animation-delay: 0.2s; }
+.stagger-3 { animation-delay: 0.3s; }
+.stagger-4 { animation-delay: 0.4s; }
+.stagger-5 { animation-delay: 0.5s; }
+.stagger-6 { animation-delay: 0.6s; }
+
+/* ========================================
+   Number Counter Animation
+   ======================================== */
+.counter {
+    display: inline-block;
+    font-variant-numeric: tabular-nums;
+}
+
+/* ========================================
+   Mobile Menu Animation
+   ======================================== */
+.mobile-menu-enter {
+    animation: slideDown 0.3s ease forwards;
+}
+
+.mobile-menu-leave {
+    animation: slideUp 0.3s ease reverse forwards;
+}
+
+@keyframes slideDown {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(-10px); }
+}
